@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Match } from '@/types/football';
+import { Match } from "@/types/football";
 import { Button } from "@/components/ui/button";
 import { X, Clock, Lock } from "lucide-react";
+import { formatShortDate, formatShortTime } from "@/lib/dateUtils";
 
 interface PredictionModalProps {
   match: Match;
@@ -112,11 +113,7 @@ const PredictionModal: React.FC<PredictionModalProps> = ({
         <div className="text-center mb-6">
           <div className="text-sm text-gray-600 mb-2">{match.competition}</div>
           <div className="text-lg font-medium text-gray-800">
-            {match.kickoff.toLocaleDateString()} •{" "}
-            {match.kickoff.toLocaleTimeString("en-US", {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
+            {formatShortDate(match.kickoff)} • {formatShortTime(match.kickoff)}
           </div>
           {timeUntilCutoff && predictionAllowed && (
             <div className="flex items-center justify-center gap-1 text-orange-600 text-sm mt-2">

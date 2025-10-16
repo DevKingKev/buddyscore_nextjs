@@ -2,8 +2,9 @@
 
 import React from "react";
 import Modal from "./ui/modal";
-import { Player, Prediction, Match } from '@/types/football';
+import { Player, Prediction, Match } from "@/types/football";
 import { Trophy, Target, Calendar } from "lucide-react";
+import { formatShortDate } from "@/lib/dateUtils";
 
 interface UserDetailsModalProps {
   player: Player;
@@ -131,7 +132,7 @@ const UserDetailsModal: React.FC<UserDetailsModalProps> = ({
                     </div>
                     <div className="flex items-center gap-1">
                       <Calendar className="h-4 w-4" />
-                      {new Date(prediction.timestamp).toLocaleDateString()}
+                      {formatShortDate(new Date(prediction.timestamp))}
                     </div>
                   </div>
                 </div>

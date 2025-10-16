@@ -1,37 +1,48 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Trophy, ArrowLeft, Medal, Crown, Calendar, Target, BarChart3, Clock, History } from 'lucide-react';
-import { mockTournaments } from '@/data/mockData';
-import { Tournament } from '@/types/football';
-import ProgressChart from '@/components/ProgressChart';
-import { mockPlayers } from '@/data/mockData';
+import React, { useState, useEffect } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  Trophy,
+  ArrowLeft,
+  Medal,
+  Crown,
+  Calendar,
+  Target,
+  BarChart3,
+  Clock,
+  History,
+} from "lucide-react";
+import { mockTournaments } from "@/data/mockData";
+import { Tournament } from "@/types/football";
+import ProgressChart from "@/components/ProgressChart";
+import { mockPlayers } from "@/data/mockData";
+import { formatShortDate } from "@/lib/dateUtils";
 
 const TournamentDetail = () => {
   const { tournamentId } = useParams();
   const navigate = useRouter();
   const [tournament, setTournament] = useState<Tournament | null>(null);
-  const [currentUser, setCurrentUser] = useState('');
+  const [currentUser, setCurrentUser] = useState("");
 
   useEffect(() => {
-    const user = localStorage.getItem('currentUser');
-    const isLoggedIn = localStorage.getItem('isLoggedIn');
-    
+    const user = localStorage.getItem("currentUser");
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+
     if (!isLoggedIn || !user) {
-      navigate.push('/tournaments');
+      navigate.push("/tournaments");
       return;
     }
-    
+
     setCurrentUser(user);
-    
-    const foundTournament = mockTournaments.find(t => t.id === tournamentId);
+
+    const foundTournament = mockTournaments.find((t) => t.id === tournamentId);
     if (foundTournament) {
       setTournament(foundTournament);
     } else {
-      navigate.push('/tournaments');
+      navigate.push("/tournaments");
     }
   }, [tournamentId, navigate]);
 
@@ -48,7 +59,9 @@ const TournamentDetail = () => {
       case 3:
         return <Medal className="h-5 w-5 text-amber-600" />;
       default:
-        return <span className="text-lg font-bold text-gray-600">#{position}</span>;
+        return (
+          <span className="text-lg font-bold text-gray-600">#{position}</span>
+        );
     }
   };
 
@@ -59,13 +72,13 @@ const TournamentDetail = () => {
       return participant.displayName;
     }
     // Fallback to email name
-    const emailName = participant.email.split('@')[0];
+    const emailName = participant.email.split("@")[0];
     return emailName.charAt(0).toUpperCase() + emailName.slice(1);
   };
 
   const handleUserClick = (participant: any) => {
     // Find the player by email to get their ID
-    const player = mockPlayers.find(p => p.email === participant.email);
+    const player = mockPlayers.find((p) => p.email === participant.email);
     if (player) {
       navigate.push(`/user/${player.id}`);
     }
@@ -73,33 +86,33 @@ const TournamentDetail = () => {
 
   const navigationItems = [
     {
-      title: 'Leaderboard',
-      description: 'View current rankings and statistics',
+      title: "Leaderboard",
+      description: "View current rankings and statistics",
       icon: Trophy,
-      path: '/leaderboard',
-      color: 'bg-yellow-50 hover:bg-yellow-100 border-yellow-200'
+      path: "/leaderboard",
+      color: "bg-yellow-50 hover:bg-yellow-100 border-yellow-200",
     },
     {
-      title: 'Upcoming Matches',
-      description: 'Make predictions for upcoming games',
+      title: "Upcoming Matches",
+      description: "Make predictions for upcoming games",
       icon: Clock,
-      path: '/upcoming-matches',
-      color: 'bg-blue-50 hover:bg-blue-100 border-blue-200'
+      path: "/upcoming-matches",
+      color: "bg-blue-50 hover:bg-blue-100 border-blue-200",
     },
     {
-      title: 'Previous Results',
-      description: 'Check results and scoring',
+      title: "Previous Results",
+      description: "Check results and scoring",
       icon: History,
-      path: '/previous-results',
-      color: 'bg-green-50 hover:bg-green-100 border-green-200'
+      path: "/previous-results",
+      color: "bg-green-50 hover:bg-green-100 border-green-200",
     },
     {
-      title: 'Tournament Progress',
-      description: 'Track your performance over time',
+      title: "Tournament Progress",
+      description: "Track your performance over time",
       icon: BarChart3,
-      path: '/tournament-progress',
-      color: 'bg-purple-50 hover:bg-purple-100 border-purple-200'
-    }
+      path: "/tournament-progress",
+      color: "bg-purple-50 hover:bg-purple-100 border-purple-200",
+    },
   ];
 
   return (
@@ -107,15 +120,16 @@ const TournamentDetail = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="flex items-center mb-8">
           <Button
-            onClick={() => navigate.push('/tournaments')}
+            onClick={() => navigate.push("/tournaments")}
             variant="outline"
             size="sm"
-            className="mr-4"
-          >
+            className="mr-4">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Tournaments
           </Button>
-          <h1 className="text-4xl font-bold text-blue-900">{tournament.name}</h1>
+          <h1 className="text-4xl font-bold text-blue-900">
+            {tournament.name}
+          </h1>
         </div>
 
         {/* Tournament Progress - Full Width */}
@@ -143,24 +157,36 @@ const TournamentDetail = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <label className="text-sm font-medium text-gray-600">Status</label>
-                  <div className={`inline-block px-3 py-1 rounded-full text-sm font-medium mt-1 ${
-                    tournament.status === 'ongoing' 
-                      ? 'bg-green-100 text-green-800' 
-                      : 'bg-gray-100 text-gray-800'
-                  }`}>
-                    {tournament.status === 'ongoing' ? 'Current Tournament' : 'Final Ranking'}
+                  <label className="text-sm font-medium text-gray-600">
+                    Status
+                  </label>
+                  <div
+                    className={`inline-block px-3 py-1 rounded-full text-sm font-medium mt-1 ${
+                      tournament.status === "ongoing"
+                        ? "bg-green-100 text-green-800"
+                        : "bg-gray-100 text-gray-800"
+                    }`}>
+                    {tournament.status === "ongoing"
+                      ? "Current Tournament"
+                      : "Final Ranking"}
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-600">Duration</label>
+                  <label className="text-sm font-medium text-gray-600">
+                    Duration
+                  </label>
                   <p className="text-sm mt-1">
-                    {tournament.startDate.toLocaleDateString()} - {tournament.endDate.toLocaleDateString()}
+                    {formatShortDate(tournament.startDate)} -{" "}
+                    {formatShortDate(tournament.endDate)}
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-600">Participants</label>
-                  <p className="text-sm mt-1">{tournament.participants.length} players</p>
+                  <label className="text-sm font-medium text-gray-600">
+                    Participants
+                  </label>
+                  <p className="text-sm mt-1">
+                    {tournament.participants.length} players
+                  </p>
                 </div>
               </CardContent>
             </Card>
@@ -171,7 +197,9 @@ const TournamentDetail = () => {
             <Card>
               <CardHeader>
                 <CardTitle>
-                  {tournament.status === 'ongoing' ? 'Current Ranking' : 'Final Ranking'}
+                  {tournament.status === "ongoing"
+                    ? "Current Ranking"
+                    : "Final Ranking"}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -182,10 +210,9 @@ const TournamentDetail = () => {
                       onClick={() => handleUserClick(participant)}
                       className={`flex items-center justify-between p-4 rounded-lg border transition-all duration-200 cursor-pointer hover:shadow-md hover:scale-105 ${
                         isCurrentUser(participant.email)
-                          ? 'bg-blue-50 border-blue-200 hover:bg-blue-100'
-                          : 'bg-white border-gray-200 hover:bg-gray-50'
-                      }`}
-                    >
+                          ? "bg-blue-50 border-blue-200 hover:bg-blue-100"
+                          : "bg-white border-gray-200 hover:bg-gray-50"
+                      }`}>
                       <div className="flex items-center gap-4">
                         <div className="flex items-center justify-center w-10 h-10">
                           {getRankIcon(index + 1)}
@@ -198,7 +225,8 @@ const TournamentDetail = () => {
                             )}
                           </p>
                           <p className="text-sm text-gray-600">
-                            {participant.correctPredictions}/{participant.totalPredictions} correct
+                            {participant.correctPredictions}/
+                            {participant.totalPredictions} correct
                           </p>
                         </div>
                       </div>
@@ -230,16 +258,19 @@ const TournamentDetail = () => {
                 <Card
                   key={item.path}
                   className={`cursor-pointer transition-all duration-200 ${item.color} hover:shadow-md`}
-                  onClick={() => navigate.push(item.path)}
-                >
+                  onClick={() => navigate.push(item.path)}>
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4">
                       <div className="p-3 rounded-full bg-white shadow-sm">
                         <item.icon className="h-6 w-6 text-gray-700" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-gray-800">{item.title}</h3>
-                        <p className="text-sm text-gray-600">{item.description}</p>
+                        <h3 className="font-semibold text-gray-800">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-gray-600">
+                          {item.description}
+                        </p>
                       </div>
                     </div>
                   </CardContent>

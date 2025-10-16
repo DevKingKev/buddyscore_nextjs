@@ -2,9 +2,10 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { Match } from '@/types/football';
+import { Match } from "@/types/football";
 import { Button } from "@/components/ui/button";
 import { Clock, Trophy, Lock, Eye } from "lucide-react";
+import { formatShortTime } from "@/lib/dateUtils";
 
 interface MatchCardProps {
   match: Match;
@@ -37,10 +38,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
       case "finished":
         return "FT";
       default:
-        return match.kickoff.toLocaleTimeString("en-US", {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
+        return formatShortTime(match.kickoff);
     }
   };
 
@@ -77,7 +75,7 @@ const MatchCard: React.FC<MatchCardProps> = ({
   const timeUntilCutoff = getTimeUntilCutoff();
 
   const handleViewDetails = () => {
-    navigate.push(`/match/${match.id}`);
+    router.push(`/match/${match.id}`);
   };
 
   return (

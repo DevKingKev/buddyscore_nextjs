@@ -2,8 +2,9 @@
 
 import React from "react";
 import Modal from "./ui/modal";
-import { Match, Prediction, Player } from '@/types/football';
+import { Match, Prediction, Player } from "@/types/football";
 import { Clock, Trophy, Target, Lock } from "lucide-react";
+import { formatShortDate, formatShortTime } from "@/lib/dateUtils";
 
 interface MatchDetailsModalProps {
   match: Match;
@@ -74,10 +75,7 @@ const MatchDetailsModal: React.FC<MatchDetailsModalProps> = ({
       case "finished":
         return "FINAL";
       default:
-        return match.kickoff.toLocaleTimeString("en-US", {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
+        return formatShortTime(match.kickoff);
     }
   };
 
@@ -132,11 +130,7 @@ const MatchDetailsModal: React.FC<MatchDetailsModalProps> = ({
           </div>
 
           <div className="text-center text-sm text-gray-600 mt-2">
-            {match.kickoff.toLocaleDateString()} •{" "}
-            {match.kickoff.toLocaleTimeString("en-US", {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
+            {formatShortDate(match.kickoff)} • {formatShortTime(match.kickoff)}
           </div>
         </div>
 

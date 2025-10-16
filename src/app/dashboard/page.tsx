@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Match, Player, Prediction } from "@/types/football";
 import { mockMatches, mockPlayers, mockPredictions } from "@/data/mockData";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Circle, Calendar, Clock, Trophy } from "lucide-react";
 import Leaderboard from "@/components/Leaderboard";
 import PredictionModal from "@/components/PredictionModal";
+import { formatShortDate, formatShortTime, isToday } from "@/lib/dateUtils";
 
 const Index = () => {
   const navigate = useRouter();
@@ -16,6 +17,11 @@ const Index = () => {
   const [predictions, setPredictions] = useState<Prediction[]>(mockPredictions);
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null);
   const [currentUser] = useState("John Doe");
+  const [today, setToday] = useState(new Date());
+
+  useEffect(() => {
+    setToday(new Date());
+  }, []);
 
   // Filter matches
   const liveMatches = matches.filter((match) => match.status === "live");
@@ -27,13 +33,8 @@ const Index = () => {
     .sort((a, b) => a.kickoff.getTime() - b.kickoff.getTime());
 
   // Get today's matches
-  const today = new Date();
   const todaysMatches = upcomingMatches.filter((match) => {
-    return (
-      match.kickoff.getDate() === today.getDate() &&
-      match.kickoff.getMonth() === today.getMonth() &&
-      match.kickoff.getFullYear() === today.getFullYear()
-    );
+    return isToday(match.kickoff);
   });
 
   // Calculate points for players
@@ -110,7 +111,7 @@ const Index = () => {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <p>Kickoff: {match.kickoff.toLocaleTimeString()}</p>
+        <p>Kickoff: {formatShortTime(match.kickoff)}</p>
         <Button onClick={() => setSelectedMatch(match)}>Predict</Button>
       </CardContent>
     </Card>
@@ -135,11 +136,7 @@ const Index = () => {
 
           <div className="text-center">
             <div className="text-sm text-gray-600">
-              {match.kickoff.toLocaleDateString()}{" "}
-              {match.kickoff.toLocaleTimeString("en-US", {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
+              {formatShortDate(match.kickoff)} {formatShortTime(match.kickoff)}
             </div>
           </div>
 
@@ -215,7 +212,7 @@ const Index = () => {
               <div className="bg-white rounded-xl shadow-lg p-6">
                 <h2 className="text-2xl font-semibold mb-6 text-gray-800 flex items-center gap-2">
                   <Calendar className="h-6 w-6 text-blue-500" />
-                  Today's Matches
+                  Today&apos;s Matches
                 </h2>
                 <div className="space-y-4">
                   {todaysMatches.map((match) => (

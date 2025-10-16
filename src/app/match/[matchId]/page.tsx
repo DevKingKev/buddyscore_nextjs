@@ -1,9 +1,10 @@
 "use client";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Clock, Trophy, Target, Lock } from "lucide-react";
-import { Match, Prediction, Player } from '@/types/football';
-import { mockMatches, mockPlayers, mockPredictions } from '@/data/mockData';
+import { Match, Prediction, Player } from "@/types/football";
+import { mockMatches, mockPlayers, mockPredictions } from "@/data/mockData";
+import { formatShortDate, formatShortTime } from "@/lib/dateUtils";
 
 interface MatchDetailsProps {
   matches?: Match[];
@@ -18,8 +19,19 @@ const MatchDetails: React.FC<MatchDetailsProps> = ({
 }) => {
   const { matchId } = useParams<{ matchId: string }>();
   const navigate = useRouter();
+  const [predictionsClosed, setPredictionsClosed] = useState(true);
 
   const match = matches.find((m) => m.id === matchId);
+
+  useEffect(() => {
+    if (match) {
+      const now = new Date();
+      const oneHourBeforeKickoff = new Date(
+        match.kickoff.getTime() - 60 * 60 * 1000
+      );
+      setPredictionsClosed(now >= oneHourBeforeKickoff);
+    }
+  }, [match]);
 
   if (!match) {
     return (
@@ -37,14 +49,6 @@ const MatchDetails: React.FC<MatchDetailsProps> = ({
       </div>
     );
   }
-
-  const isPredictionsClosed = () => {
-    const now = new Date();
-    const oneHourBeforeKickoff = new Date(
-      match.kickoff.getTime() - 60 * 60 * 1000
-    );
-    return now >= oneHourBeforeKickoff;
-  };
 
   const getMatchPredictions = () => {
     return predictions.filter((p) => p.matchId === match.id);
@@ -74,7 +78,6 @@ const MatchDetails: React.FC<MatchDetailsProps> = ({
   };
 
   const matchPredictions = getMatchPredictions();
-  const predictionsClosed = isPredictionsClosed();
 
   const getStatusColor = () => {
     switch (match.status) {
@@ -94,10 +97,7 @@ const MatchDetails: React.FC<MatchDetailsProps> = ({
       case "finished":
         return "FINAL";
       default:
-        return match.kickoff.toLocaleTimeString("en-US", {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
+        return formatShortTime(match.kickoff);
     }
   };
 
@@ -156,11 +156,8 @@ const MatchDetails: React.FC<MatchDetailsProps> = ({
             </div>
 
             <div className="text-center text-sm text-gray-600 mt-2">
-              {match.kickoff.toLocaleDateString()} •{" "}
-              {match.kickoff.toLocaleTimeString("en-US", {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
+              {formatShortDate(match.kickoff)} •{" "}
+              {formatShortTime(match.kickoff)}
             </div>
           </div>
 

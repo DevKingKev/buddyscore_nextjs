@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Trophy, Calendar, Users, LogOut, User } from "lucide-react";
 import { mockTournaments } from "@/data/mockData";
 import { Tournament } from "@/types/football";
+import { formatShortDate } from "@/lib/dateUtils";
 
 const Tournaments = () => {
   const navigate = useRouter();
@@ -79,8 +80,8 @@ const Tournaments = () => {
           <div className="space-y-2">
             <div className="flex items-center text-sm text-gray-600">
               <Calendar className="h-4 w-4 mr-2" />
-              {tournament.startDate.toLocaleDateString()} -{" "}
-              {tournament.endDate.toLocaleDateString()}
+              {formatShortDate(tournament.startDate)} -{" "}
+              {formatShortDate(tournament.endDate)}
             </div>
             <div className="flex items-center text-sm text-gray-600">
               <Users className="h-4 w-4 mr-2" />
