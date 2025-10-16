@@ -3,7 +3,7 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Link, Image, DollarSign } from "lucide-react";
-import { Wager } from '@/types/football';
+import { Wager } from "@/types/football";
 
 interface WagerDisplayProps {
   wagers: Wager[];
@@ -22,7 +22,7 @@ const WagerDisplay: React.FC<WagerDisplayProps> = ({ wagers, playerName }) => {
         </CardHeader>
         <CardContent>
           <p className="text-gray-500 text-center py-4">
-            {playerName} hasn't placed any wagers yet
+            {playerName} hasn&apos;t placed any wagers yet
           </p>
         </CardContent>
       </Card>
@@ -59,7 +59,7 @@ const WagerDisplay: React.FC<WagerDisplayProps> = ({ wagers, playerName }) => {
 
               <div className="bg-blue-50 p-3 rounded border-l-4 border-blue-400 mb-3">
                 <p className="text-sm text-blue-800">
-                  <strong>Why this item:</strong> "{wager.motivation}"
+                  <strong>Why this item:</strong> &quot;{wager.motivation}&quot;
                 </p>
               </div>
 

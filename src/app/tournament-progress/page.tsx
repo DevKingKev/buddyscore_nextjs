@@ -43,7 +43,7 @@ const TournamentProgress = () => {
     }
 
     return matches.map((match, index) => {
-      const dataPoint: any = { match };
+      const dataPoint: Record<string, string | number> = { match };
 
       mockPlayers.forEach((player) => {
         // Calculate progressive points based on predictions up to this match
@@ -216,9 +216,12 @@ const TournamentProgress = () => {
               {mockPlayers
                 .map((player) => {
                   const currentData = progressData[currentMatchIndex];
+                  const points = currentData
+                    ? (currentData[player.name] as number)
+                    : 0;
                   return {
                     ...player,
-                    points: currentData ? currentData[player.name] : 0,
+                    points,
                   };
                 })
                 .sort((a, b) => b.points - a.points)

@@ -16,7 +16,7 @@ import {
   History,
 } from "lucide-react";
 import { mockTournaments } from "@/data/mockData";
-import { Tournament } from "@/types/football";
+import { Tournament, TournamentParticipant } from "@/types/football";
 import ProgressChart from "@/components/ProgressChart";
 import { mockPlayers } from "@/data/mockData";
 import { formatShortDate } from "@/lib/dateUtils";
@@ -67,7 +67,7 @@ const TournamentDetail = () => {
 
   const isCurrentUser = (email: string) => email === currentUser;
 
-  const getDisplayName = (participant: any) => {
+  const getDisplayName = (participant: TournamentParticipant) => {
     if (participant.displayName) {
       return participant.displayName;
     }
@@ -76,7 +76,7 @@ const TournamentDetail = () => {
     return emailName.charAt(0).toUpperCase() + emailName.slice(1);
   };
 
-  const handleUserClick = (participant: any) => {
+  const handleUserClick = (participant: TournamentParticipant) => {
     // Find the player by email to get their ID
     const player = mockPlayers.find((p) => p.email === participant.email);
     if (player) {

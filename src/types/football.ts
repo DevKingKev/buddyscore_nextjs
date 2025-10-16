@@ -43,20 +43,22 @@ export interface Wager {
   link?: string;
 }
 
+export interface TournamentParticipant {
+  userId: string;
+  email: string;
+  displayName?: string;
+  points: number;
+  correctPredictions: number;
+  totalPredictions: number;
+}
+
 export interface Tournament {
   id: string;
   name: string;
   status: 'ongoing' | 'completed';
   startDate: Date;
   endDate: Date;
-  participants: {
-    userId: string;
-    email: string;
-    displayName?: string;
-    points: number;
-    correctPredictions: number;
-    totalPredictions: number;
-  }[];
+  participants: TournamentParticipant[];
 }
 
 export interface Country {
