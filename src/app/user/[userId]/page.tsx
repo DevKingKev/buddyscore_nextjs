@@ -16,6 +16,7 @@ import { mockPlayers, mockPredictions, mockMatches } from "@/data/mockData";
 import { Player, Prediction, Match } from "@/types/football";
 import WagerDisplay from "@/components/WagerDisplay";
 import { formatShortDate, formatShortTime } from "@/lib/dateUtils";
+import { Button } from "@/components/ui/button";
 
 interface UserDetailsProps {
   players?: Player[];
@@ -128,12 +129,20 @@ const UserDetails: React.FC<UserDetailsProps> = ({
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50">
       <div className="container mx-auto px-4 py-8">
-        <button
-          onClick={() => navigate.back()}
-          className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 mb-6 transition-colors">
-          <ArrowLeft className="h-4 w-4" />
-          Back
-        </button>
+        <div className="flex items-center justify-between mb-6">
+          <button
+            onClick={() => navigate.back()}
+            className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors">
+            <ArrowLeft className="h-4 w-4" />
+            Back
+          </button>
+          <Button
+            onClick={() => navigate.push("/tournament/1")}
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700">
+            <Trophy className="h-4 w-4" />
+            Go to Tournament
+          </Button>
+        </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main content */}

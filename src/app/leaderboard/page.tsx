@@ -76,6 +76,14 @@ const Leaderboard = () => {
             <Trophy className="h-8 w-8 text-yellow-500" />
             Leaderboard
           </h1>
+          <div className="ml-auto">
+            <Button
+              onClick={() => navigate.push("/tournament/1")}
+              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700">
+              <Trophy className="h-4 w-4" />
+              Go to Tournament
+            </Button>
+          </div>
         </div>
 
         <div className="bg-white rounded-xl shadow-lg overflow-hidden">

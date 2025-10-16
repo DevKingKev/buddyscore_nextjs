@@ -169,6 +169,14 @@ const UpcomingMatches = () => {
             Back
           </Button>
           <h1 className="text-4xl font-bold text-blue-900">Upcoming Matches</h1>
+          <div className="ml-auto">
+            <Button
+              onClick={() => navigate.push("/tournament/1")}
+              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700">
+              <ArrowLeft className="h-4 w-4 rotate-180" />
+              Go to Tournament
+            </Button>
+          </div>
         </div>
 
         <div className="max-w-4xl mx-auto">

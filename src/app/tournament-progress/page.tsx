@@ -15,6 +15,7 @@ import {
 import { Slider } from "@/components/ui/slider";
 import { Player } from "@/types/football";
 import { mockMatches, mockPlayers, mockPredictions } from "@/data/mockData";
+import { Button } from "@/components/ui/button";
 
 const TournamentProgress = () => {
   const navigate = useRouter();
@@ -116,6 +117,12 @@ const TournamentProgress = () => {
             <ArrowLeft className="h-4 w-4" />
             Back
           </button>
+          <Button
+            onClick={() => navigate.push("/tournament/1")}
+            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700">
+            <Trophy className="h-4 w-4" />
+            Go to Tournament
+          </Button>
         </div>
 
         <div className="bg-white rounded-xl shadow-lg p-6">
