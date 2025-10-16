@@ -77,11 +77,8 @@ const TournamentDetail = () => {
   };
 
   const handleUserClick = (participant: TournamentParticipant) => {
-    // Find the player by email to get their ID
-    const player = mockPlayers.find((p) => p.email === participant.email);
-    if (player) {
-      navigate.push(`/user/${player.id}`);
-    }
+    // Navigate directly using the userId from the participant
+    navigate.push(`/user/${participant.userId}`);
   };
 
   const navigationItems = [

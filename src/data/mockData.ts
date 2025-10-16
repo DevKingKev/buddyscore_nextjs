@@ -10,7 +10,7 @@ export const mockMatches: Match[] = [
     homeScore: 2,
     awayScore: 1,
     status: 'live',
-    kickoff: new Date('2024-06-23T20:00:00'),
+    kickoff: new Date( '2024-06-23T20:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
     awayFlag: '🇫🇷'
@@ -23,7 +23,7 @@ export const mockMatches: Match[] = [
     homeScore: 1,
     awayScore: 2,
     status: 'finished',
-    kickoff: new Date('2024-06-22T21:00:00'),
+    kickoff: new Date( '2024-06-22T21:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇮🇹',
     awayFlag: '🇵🇹'
@@ -35,7 +35,7 @@ export const mockMatches: Match[] = [
     homeScore: 3,
     awayScore: 0,
     status: 'finished',
-    kickoff: new Date('2024-06-21T18:00:00'),
+    kickoff: new Date( '2024-06-21T18:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇪🇸',
     awayFlag: '🇭🇷'
@@ -47,7 +47,7 @@ export const mockMatches: Match[] = [
     homeScore: 2,
     awayScore: 1,
     status: 'finished',
-    kickoff: new Date('2024-06-20T20:00:00'),
+    kickoff: new Date( '2024-06-20T20:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇩🇪',
     awayFlag: '🇵🇱'
@@ -59,7 +59,7 @@ export const mockMatches: Match[] = [
     homeScore: 1,
     awayScore: 1,
     status: 'finished',
-    kickoff: new Date('2024-06-19T15:00:00'),
+    kickoff: new Date( '2024-06-19T15:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇳🇱',
     awayFlag: '🇧🇪'
@@ -71,7 +71,7 @@ export const mockMatches: Match[] = [
     homeScore: 2,
     awayScore: 0,
     status: 'finished',
-    kickoff: new Date('2024-06-18T17:00:00'),
+    kickoff: new Date( '2024-06-18T17:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇦🇹',
     awayFlag: '🇨🇭'
@@ -83,7 +83,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 2,
     status: 'finished',
-    kickoff: new Date('2024-06-17T19:00:00'),
+    kickoff: new Date( '2024-06-17T19:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇩🇰',
     awayFlag: '🇸🇪'
@@ -95,7 +95,7 @@ export const mockMatches: Match[] = [
     homeScore: 3,
     awayScore: 1,
     status: 'finished',
-    kickoff: new Date('2024-06-16T16:00:00'),
+    kickoff: new Date( '2024-06-16T16:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇳🇴',
     awayFlag: '🇫🇮'
@@ -107,7 +107,7 @@ export const mockMatches: Match[] = [
     homeScore: 1,
     awayScore: 0,
     status: 'finished',
-    kickoff: new Date('2024-06-15T20:30:00'),
+    kickoff: new Date( '2024-06-15T20:30:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇹🇷',
     awayFlag: '🇬🇷'
@@ -119,7 +119,7 @@ export const mockMatches: Match[] = [
     homeScore: 2,
     awayScore: 2,
     status: 'finished',
-    kickoff: new Date('2024-06-14T18:00:00'),
+    kickoff: new Date( '2024-06-14T18:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇨🇿',
     awayFlag: '🇸🇰'
@@ -131,7 +131,7 @@ export const mockMatches: Match[] = [
     homeScore: 1,
     awayScore: 3,
     status: 'finished',
-    kickoff: new Date('2024-06-13T21:00:00'),
+    kickoff: new Date( '2024-06-13T21:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇭🇺',
     awayFlag: '🇷🇴'
@@ -143,7 +143,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 1,
     status: 'finished',
-    kickoff: new Date('2024-06-12T19:00:00'),
+    kickoff: new Date( '2024-06-12T19:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇷🇸',
     awayFlag: '🇸🇮'
@@ -156,7 +156,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-06-24T18:00:00'),
+    kickoff: new Date( '2024-06-24T18:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇪🇸',
     awayFlag: '🇩🇪'
@@ -168,7 +168,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-06-25T15:00:00'),
+    kickoff: new Date( '2024-06-25T15:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇳🇱',
     awayFlag: '🇧🇪'
@@ -180,7 +180,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-06-26T20:00:00'),
+    kickoff: new Date( '2024-06-26T20:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇵🇹',
     awayFlag: '🇭🇷'
@@ -192,7 +192,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-06-27T17:00:00'),
+    kickoff: new Date( '2024-06-27T17:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇫🇷',
     awayFlag: '🇮🇹'
@@ -204,7 +204,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-06-28T19:00:00'),
+    kickoff: new Date( '2024-06-28T19:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
     awayFlag: '🇨🇭'
@@ -216,7 +216,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-06-29T16:00:00'),
+    kickoff: new Date( '2024-06-29T16:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇦🇹',
     awayFlag: '🇩🇰'
@@ -228,7 +228,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-06-30T18:30:00'),
+    kickoff: new Date( '2024-06-30T18:30:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇸🇪',
     awayFlag: '🇵🇱'
@@ -240,7 +240,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-07-01T21:00:00'),
+    kickoff: new Date( '2024-07-01T21:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇳🇴',
     awayFlag: '🇹🇷'
@@ -252,7 +252,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-07-02T15:00:00'),
+    kickoff: new Date( '2024-07-02T15:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇫🇮',
     awayFlag: '🇬🇷'
@@ -264,7 +264,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-07-03T17:00:00'),
+    kickoff: new Date( '2024-07-03T17:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇨🇿',
     awayFlag: '🇭🇺'
@@ -276,7 +276,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-07-04T19:30:00'),
+    kickoff: new Date( '2024-07-04T19:30:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇸🇰',
     awayFlag: '🇷🇴'
@@ -288,7 +288,7 @@ export const mockMatches: Match[] = [
     homeScore: 0,
     awayScore: 0,
     status: 'upcoming',
-    kickoff: new Date('2024-07-05T20:00:00'),
+    kickoff: new Date( '2024-07-05T20:00:00' ),
     competition: 'UEFA Euro 2024',
     homeFlag: '🇸🇮',
     awayFlag: '🇷🇸'
@@ -395,6 +395,36 @@ export const mockPlayers: Player[] = [
         motivation: 'Life is too short for bad chocolate!'
       }
     ]
+  },
+  {
+    id: '5',
+    name: 'Sarah Williams',
+    email: 'sarah.williams@email.com',
+    points: 27,
+    correctPredictions: 9,
+    totalPredictions: 15,
+    avatar: '👩‍💼',
+    wagers: []
+  },
+  {
+    id: '6',
+    name: 'David Brown',
+    email: 'david.brown@email.com',
+    points: 24,
+    correctPredictions: 8,
+    totalPredictions: 15,
+    avatar: '👨‍💼',
+    wagers: []
+  },
+  {
+    id: '7',
+    name: 'Jane Smith',
+    email: 'jane.smith@email.com',
+    points: 33,
+    correctPredictions: 11,
+    totalPredictions: 15,
+    avatar: '👩‍🎓',
+    wagers: []
   }
 ];
 
@@ -407,7 +437,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 1,
     awayScore: 2,
-    timestamp: new Date('2024-06-22T19:00:00'),
+    timestamp: new Date( '2024-06-22T19:00:00' ),
   },
   {
     id: '2',
@@ -415,7 +445,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 1,
     awayScore: 2,
-    timestamp: new Date('2024-06-22T19:15:00'),
+    timestamp: new Date( '2024-06-22T19:15:00' ),
   },
   {
     id: '3',
@@ -423,7 +453,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 2,
     awayScore: 1,
-    timestamp: new Date('2024-06-22T19:30:00'),
+    timestamp: new Date( '2024-06-22T19:30:00' ),
   },
   {
     id: '4',
@@ -431,7 +461,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 1,
     awayScore: 2,
-    timestamp: new Date('2024-06-22T19:45:00'),
+    timestamp: new Date( '2024-06-22T19:45:00' ),
   },
 
   // Spain vs Croatia (match 3) - Final: 3-0
@@ -441,7 +471,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 3,
     awayScore: 0,
-    timestamp: new Date('2024-06-21T16:00:00'),
+    timestamp: new Date( '2024-06-21T16:00:00' ),
   },
   {
     id: '6',
@@ -449,7 +479,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 2,
     awayScore: 0,
-    timestamp: new Date('2024-06-21T16:15:00'),
+    timestamp: new Date( '2024-06-21T16:15:00' ),
   },
   {
     id: '7',
@@ -457,7 +487,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 1,
     awayScore: 1,
-    timestamp: new Date('2024-06-21T16:30:00'),
+    timestamp: new Date( '2024-06-21T16:30:00' ),
   },
   {
     id: '8',
@@ -465,7 +495,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 2,
     awayScore: 1,
-    timestamp: new Date('2024-06-21T16:45:00'),
+    timestamp: new Date( '2024-06-21T16:45:00' ),
   },
 
   // Germany vs Poland (match 4) - Final: 2-1
@@ -475,7 +505,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 2,
     awayScore: 1,
-    timestamp: new Date('2024-06-20T18:00:00'),
+    timestamp: new Date( '2024-06-20T18:00:00' ),
   },
   {
     id: '10',
@@ -483,7 +513,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 2,
     awayScore: 1,
-    timestamp: new Date('2024-06-20T18:15:00'),
+    timestamp: new Date( '2024-06-20T18:15:00' ),
   },
   {
     id: '11',
@@ -491,7 +521,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 1,
     awayScore: 0,
-    timestamp: new Date('2024-06-20T18:30:00'),
+    timestamp: new Date( '2024-06-20T18:30:00' ),
   },
   {
     id: '12',
@@ -499,7 +529,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 1,
     awayScore: 2,
-    timestamp: new Date('2024-06-20T18:45:00'),
+    timestamp: new Date( '2024-06-20T18:45:00' ),
   },
 
   // Netherlands vs Belgium (match 5) - Final: 1-1
@@ -509,7 +539,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 1,
     awayScore: 1,
-    timestamp: new Date('2024-06-19T13:00:00'),
+    timestamp: new Date( '2024-06-19T13:00:00' ),
   },
   {
     id: '14',
@@ -517,7 +547,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 1,
     awayScore: 1,
-    timestamp: new Date('2024-06-19T13:15:00'),
+    timestamp: new Date( '2024-06-19T13:15:00' ),
   },
   {
     id: '15',
@@ -525,7 +555,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 2,
     awayScore: 0,
-    timestamp: new Date('2024-06-19T13:30:00'),
+    timestamp: new Date( '2024-06-19T13:30:00' ),
   },
   {
     id: '16',
@@ -533,7 +563,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 0,
     awayScore: 1,
-    timestamp: new Date('2024-06-19T13:45:00'),
+    timestamp: new Date( '2024-06-19T13:45:00' ),
   },
 
   // Austria vs Switzerland (match 6) - Final: 2-0
@@ -543,7 +573,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 2,
     awayScore: 0,
-    timestamp: new Date('2024-06-18T15:00:00'),
+    timestamp: new Date( '2024-06-18T15:00:00' ),
   },
   {
     id: '18',
@@ -551,7 +581,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 1,
     awayScore: 0,
-    timestamp: new Date('2024-06-18T15:15:00'),
+    timestamp: new Date( '2024-06-18T15:15:00' ),
   },
   {
     id: '19',
@@ -559,7 +589,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 1,
     awayScore: 1,
-    timestamp: new Date('2024-06-18T15:30:00'),
+    timestamp: new Date( '2024-06-18T15:30:00' ),
   },
   {
     id: '20',
@@ -567,7 +597,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 2,
     awayScore: 0,
-    timestamp: new Date('2024-06-18T15:45:00'),
+    timestamp: new Date( '2024-06-18T15:45:00' ),
   },
 
   // Denmark vs Sweden (match 7) - Final: 0-2
@@ -577,7 +607,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 0,
     awayScore: 2,
-    timestamp: new Date('2024-06-17T17:00:00'),
+    timestamp: new Date( '2024-06-17T17:00:00' ),
   },
   {
     id: '22',
@@ -585,7 +615,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 1,
     awayScore: 2,
-    timestamp: new Date('2024-06-17T17:15:00'),
+    timestamp: new Date( '2024-06-17T17:15:00' ),
   },
   {
     id: '23',
@@ -593,7 +623,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 0,
     awayScore: 1,
-    timestamp: new Date('2024-06-17T17:30:00'),
+    timestamp: new Date( '2024-06-17T17:30:00' ),
   },
   {
     id: '24',
@@ -601,7 +631,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 1,
     awayScore: 1,
-    timestamp: new Date('2024-06-17T17:45:00'),
+    timestamp: new Date( '2024-06-17T17:45:00' ),
   },
 
   // Norway vs Finland (match 8) - Final: 3-1
@@ -611,7 +641,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 3,
     awayScore: 1,
-    timestamp: new Date('2024-06-16T14:00:00'),
+    timestamp: new Date( '2024-06-16T14:00:00' ),
   },
   {
     id: '26',
@@ -619,7 +649,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 2,
     awayScore: 1,
-    timestamp: new Date('2024-06-16T14:15:00'),
+    timestamp: new Date( '2024-06-16T14:15:00' ),
   },
   {
     id: '27',
@@ -627,7 +657,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 2,
     awayScore: 0,
-    timestamp: new Date('2024-06-16T14:30:00'),
+    timestamp: new Date( '2024-06-16T14:30:00' ),
   },
   {
     id: '28',
@@ -635,7 +665,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 1,
     awayScore: 2,
-    timestamp: new Date('2024-06-16T14:45:00'),
+    timestamp: new Date( '2024-06-16T14:45:00' ),
   },
 
   // Turkey vs Greece (match 9) - Final: 1-0
@@ -645,7 +675,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 1,
     awayScore: 0,
-    timestamp: new Date('2024-06-15T18:30:00'),
+    timestamp: new Date( '2024-06-15T18:30:00' ),
   },
   {
     id: '30',
@@ -653,7 +683,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 1,
     awayScore: 0,
-    timestamp: new Date('2024-06-15T18:45:00'),
+    timestamp: new Date( '2024-06-15T18:45:00' ),
   },
   {
     id: '31',
@@ -661,7 +691,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 0,
     awayScore: 1,
-    timestamp: new Date('2024-06-15T19:00:00'),
+    timestamp: new Date( '2024-06-15T19:00:00' ),
   },
   {
     id: '32',
@@ -669,7 +699,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 2,
     awayScore: 1,
-    timestamp: new Date('2024-06-15T19:15:00'),
+    timestamp: new Date( '2024-06-15T19:15:00' ),
   },
 
   // Czech Republic vs Slovakia (match 10) - Final: 2-2
@@ -679,7 +709,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 2,
     awayScore: 2,
-    timestamp: new Date('2024-06-14T16:00:00'),
+    timestamp: new Date( '2024-06-14T16:00:00' ),
   },
   {
     id: '34',
@@ -687,7 +717,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 1,
     awayScore: 1,
-    timestamp: new Date('2024-06-14T16:15:00'),
+    timestamp: new Date( '2024-06-14T16:15:00' ),
   },
   {
     id: '35',
@@ -695,7 +725,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 1,
     awayScore: 2,
-    timestamp: new Date('2024-06-14T16:30:00'),
+    timestamp: new Date( '2024-06-14T16:30:00' ),
   },
   {
     id: '36',
@@ -703,7 +733,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 0,
     awayScore: 0,
-    timestamp: new Date('2024-06-14T16:45:00'),
+    timestamp: new Date( '2024-06-14T16:45:00' ),
   },
 
   // Hungary vs Romania (match 11) - Final: 1-3
@@ -713,7 +743,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 1,
     awayScore: 3,
-    timestamp: new Date('2024-06-13T19:00:00'),
+    timestamp: new Date( '2024-06-13T19:00:00' ),
   },
   {
     id: '38',
@@ -721,7 +751,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 0,
     awayScore: 2,
-    timestamp: new Date('2024-06-13T19:15:00'),
+    timestamp: new Date( '2024-06-13T19:15:00' ),
   },
   {
     id: '39',
@@ -729,7 +759,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 2,
     awayScore: 1,
-    timestamp: new Date('2024-06-13T19:30:00'),
+    timestamp: new Date( '2024-06-13T19:30:00' ),
   },
   {
     id: '40',
@@ -737,7 +767,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 1,
     awayScore: 2,
-    timestamp: new Date('2024-06-13T19:45:00'),
+    timestamp: new Date( '2024-06-13T19:45:00' ),
   },
 
   // Serbia vs Slovenia (match 12) - Final: 0-1
@@ -747,7 +777,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 0,
     awayScore: 1,
-    timestamp: new Date('2024-06-12T17:00:00'),
+    timestamp: new Date( '2024-06-12T17:00:00' ),
   },
   {
     id: '42',
@@ -755,7 +785,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 1,
     awayScore: 1,
-    timestamp: new Date('2024-06-12T17:15:00'),
+    timestamp: new Date( '2024-06-12T17:15:00' ),
   },
   {
     id: '43',
@@ -763,7 +793,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 1,
     awayScore: 0,
-    timestamp: new Date('2024-06-12T17:30:00'),
+    timestamp: new Date( '2024-06-12T17:30:00' ),
   },
   {
     id: '44',
@@ -771,7 +801,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 0,
     awayScore: 1,
-    timestamp: new Date('2024-06-12T17:45:00'),
+    timestamp: new Date( '2024-06-12T17:45:00' ),
   },
 
   // Predictions for live match (England vs France - match 1)
@@ -781,7 +811,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 2,
     awayScore: 1,
-    timestamp: new Date('2024-06-23T18:00:00'),
+    timestamp: new Date( '2024-06-23T18:00:00' ),
   },
   {
     id: '46',
@@ -789,7 +819,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 1,
     awayScore: 1,
-    timestamp: new Date('2024-06-23T18:15:00'),
+    timestamp: new Date( '2024-06-23T18:15:00' ),
   },
   {
     id: '47',
@@ -797,7 +827,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 3,
     awayScore: 0,
-    timestamp: new Date('2024-06-23T18:30:00'),
+    timestamp: new Date( '2024-06-23T18:30:00' ),
   },
   {
     id: '48',
@@ -805,7 +835,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 1,
     awayScore: 2,
-    timestamp: new Date('2024-06-23T18:45:00'),
+    timestamp: new Date( '2024-06-23T18:45:00' ),
   },
 
   // Predictions for upcoming matches
@@ -815,7 +845,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'John Doe',
     homeScore: 2,
     awayScore: 1,
-    timestamp: new Date('2024-06-24T16:00:00'),
+    timestamp: new Date( '2024-06-24T16:00:00' ),
   },
   {
     id: '50',
@@ -823,7 +853,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Sarah Smith',
     homeScore: 1,
     awayScore: 2,
-    timestamp: new Date('2024-06-24T16:15:00'),
+    timestamp: new Date( '2024-06-24T16:15:00' ),
   },
   {
     id: '51',
@@ -831,7 +861,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Mike Johnson',
     homeScore: 2,
     awayScore: 2,
-    timestamp: new Date('2024-06-25T13:00:00'),
+    timestamp: new Date( '2024-06-25T13:00:00' ),
   },
   {
     id: '52',
@@ -839,7 +869,7 @@ export const mockPredictions: Prediction[] = [
     userId: 'Emma Wilson',
     homeScore: 1,
     awayScore: 0,
-    timestamp: new Date('2024-06-25T13:30:00'),
+    timestamp: new Date( '2024-06-25T13:30:00' ),
   },
 ];
 
@@ -848,42 +878,42 @@ export const mockTournaments: Tournament[] = [
     id: '1',
     name: 'Euro 2024 Championship',
     status: 'ongoing',
-    startDate: new Date('2024-06-14'),
-    endDate: new Date('2024-07-14'),
+    startDate: new Date( '2024-06-14' ),
+    endDate: new Date( '2024-07-14' ),
     participants: [
-      { userId: 'john.doe@email.com', email: 'john.doe@email.com', points: 36, correctPredictions: 12, totalPredictions: 15 },
-      { userId: 'jane.smith@email.com', email: 'jane.smith@email.com', points: 33, correctPredictions: 11, totalPredictions: 15 },
-      { userId: 'mike.johnson@email.com', email: 'mike.johnson@email.com', points: 30, correctPredictions: 10, totalPredictions: 15 },
-      { userId: 'sarah.williams@email.com', email: 'sarah.williams@email.com', points: 27, correctPredictions: 9, totalPredictions: 15 },
-      { userId: 'david.brown@email.com', email: 'david.brown@email.com', points: 24, correctPredictions: 8, totalPredictions: 15 },
+      { userId: '1', email: 'john.doe@email.com', points: 36, correctPredictions: 12, totalPredictions: 15 },
+      { userId: '7', email: 'jane.smith@email.com', points: 33, correctPredictions: 11, totalPredictions: 15 },
+      { userId: '3', email: 'mike.johnson@email.com', points: 30, correctPredictions: 10, totalPredictions: 15 },
+      { userId: '5', email: 'sarah.williams@email.com', points: 27, correctPredictions: 9, totalPredictions: 15 },
+      { userId: '6', email: 'david.brown@email.com', points: 24, correctPredictions: 8, totalPredictions: 15 },
     ]
   },
   {
     id: '2',
     name: 'World Cup 2022 Predictions',
     status: 'completed',
-    startDate: new Date('2022-11-20'),
-    endDate: new Date('2022-12-18'),
+    startDate: new Date( '2022-11-20' ),
+    endDate: new Date( '2022-12-18' ),
     participants: [
-      { userId: 'jane.smith@email.com', email: 'jane.smith@email.com', points: 102, correctPredictions: 34, totalPredictions: 48 },
-      { userId: 'john.doe@email.com', email: 'john.doe@email.com', points: 99, correctPredictions: 33, totalPredictions: 48 },
-      { userId: 'sarah.williams@email.com', email: 'sarah.williams@email.com', points: 96, correctPredictions: 32, totalPredictions: 48 },
-      { userId: 'mike.johnson@email.com', email: 'mike.johnson@email.com', points: 90, correctPredictions: 30, totalPredictions: 48 },
-      { userId: 'david.brown@email.com', email: 'david.brown@email.com', points: 84, correctPredictions: 28, totalPredictions: 48 },
+      { userId: '7', email: 'jane.smith@email.com', points: 102, correctPredictions: 34, totalPredictions: 48 },
+      { userId: '1', email: 'john.doe@email.com', points: 99, correctPredictions: 33, totalPredictions: 48 },
+      { userId: '5', email: 'sarah.williams@email.com', points: 96, correctPredictions: 32, totalPredictions: 48 },
+      { userId: '3', email: 'mike.johnson@email.com', points: 90, correctPredictions: 30, totalPredictions: 48 },
+      { userId: '6', email: 'david.brown@email.com', points: 84, correctPredictions: 28, totalPredictions: 48 },
     ]
   },
   {
     id: '3',
     name: 'Copa America 2024',
     status: 'completed',
-    startDate: new Date('2024-06-20'),
-    endDate: new Date('2024-07-14'),
+    startDate: new Date( '2024-06-20' ),
+    endDate: new Date( '2024-07-14' ),
     participants: [
-      { userId: 'mike.johnson@email.com', email: 'mike.johnson@email.com', points: 75, correctPredictions: 25, totalPredictions: 32 },
-      { userId: 'sarah.williams@email.com', email: 'sarah.williams@email.com', points: 72, correctPredictions: 24, totalPredictions: 32 },
-      { userId: 'john.doe@email.com', email: 'john.doe@email.com', points: 69, correctPredictions: 23, totalPredictions: 32 },
-      { userId: 'david.brown@email.com', email: 'david.brown@email.com', points: 66, correctPredictions: 22, totalPredictions: 32 },
-      { userId: 'jane.smith@email.com', email: 'jane.smith@email.com', points: 63, correctPredictions: 21, totalPredictions: 32 },
+      { userId: '3', email: 'mike.johnson@email.com', points: 75, correctPredictions: 25, totalPredictions: 32 },
+      { userId: '5', email: 'sarah.williams@email.com', points: 72, correctPredictions: 24, totalPredictions: 32 },
+      { userId: '1', email: 'john.doe@email.com', points: 69, correctPredictions: 23, totalPredictions: 32 },
+      { userId: '6', email: 'david.brown@email.com', points: 66, correctPredictions: 22, totalPredictions: 32 },
+      { userId: '7', email: 'jane.smith@email.com', points: 63, correctPredictions: 21, totalPredictions: 32 },
     ]
   }
 ];
