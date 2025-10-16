@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { Player } from '@/types/football';
+import { Player } from "@/types/football";
 import { Trophy, Award, Target } from "lucide-react";
 
 interface LeaderboardProps {
@@ -17,11 +17,11 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
   const router = useRouter();
 
   const handlePlayerClick = (player: Player) => {
-    navigate.push(`/user/${player.id}`);
+    router.push(`/user/${player.id}`);
   };
 
   const handleLeaderboardClick = () => {
-    navigate.push("/leaderboard");
+    router.push("/leaderboard");
   };
 
   const getRankIcon = (rank: number) => {

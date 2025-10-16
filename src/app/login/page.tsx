@@ -19,7 +19,7 @@ const Login = () => {
   useEffect(() => {
     const isLoggedIn = localStorage.getItem("isLoggedIn");
     if (isLoggedIn === "true") {
-      navigate.push("/tournaments", { replace: true });
+      navigate.replace("/tournaments");
     }
   }, [navigate]);
 
