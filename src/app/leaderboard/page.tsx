@@ -10,10 +10,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
-import { Button } from '@/components/ui/button';
-import { mockPlayers } from '@/data/mockData';
-import { Player } from '@/types/football';
+} from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
+import { mockPlayers } from "@/data/mockData";
+import { Player } from "@/types/football";
 
 const Leaderboard = () => {
   const navigate = useRouter();

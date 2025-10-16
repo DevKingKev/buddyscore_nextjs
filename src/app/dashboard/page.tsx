@@ -1,13 +1,13 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Match, Player, Prediction } from '@/types/football';
-import { mockMatches, mockPlayers, mockPredictions } from '@/data/mockData';
+import { Match, Player, Prediction } from "@/types/football";
+import { mockMatches, mockPlayers, mockPredictions } from "@/data/mockData";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Circle, Calendar, Clock, Trophy } from "lucide-react";
-import Leaderboard from '@/components/Leaderboard';
-import PredictionModal from '@/components/PredictionModal';
+import Leaderboard from "@/components/Leaderboard";
+import PredictionModal from "@/components/PredictionModal";
 
 const Index = () => {
   const navigate = useRouter();
