@@ -1,0 +1,159 @@
+// SCSS Mixins for BuddyScore Frontend
+// ==================================
+
+@use 'sass:color';
+@use 'variables' as *;
+
+// Responsive breakpoint mixins
+@mixin mobile-up {
+  @media (min-width: $breakpoint-sm) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @media (min-width: $breakpoint-md) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: $breakpoint-lg) {
+    @content;
+  }
+}
+
+@mixin large-desktop-up {
+  @media (min-width: $breakpoint-xl) {
+    @content;
+  }
+}
+
+// Card component mixins
+@mixin card-base {
+  background: white;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-lg;
+  padding: $spacing-lg;
+  transition: box-shadow $transition-normal ease;
+
+  &:hover {
+    box-shadow: $shadow-xl;
+  }
+}
+
+@mixin match-status($color) {
+  display: inline-block;
+  padding: $spacing-xs $spacing-md;
+  border-radius: 9999px;
+  background-color: $color;
+  color: white;
+  font-size: $font-size-xs;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+// Button variants
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-md;
+  font-weight: 500;
+  transition: all $transition-fast ease;
+  cursor: pointer;
+  border: none;
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background-color: $football-green;
+  color: white;
+  
+  &:hover:not(:disabled) {
+    background-color: color.adjust($football-green, $lightness: -10%);
+  }
+}
+
+@mixin button-danger {
+  @include button-base;
+  background-color: $football-red;
+  color: white;
+  
+  &:hover:not(:disabled) {
+    background-color: color.adjust($football-red, $lightness: -10%);
+  }
+}
+
+// Score display mixins
+@mixin score-correct {
+  color: $score-correct;
+  font-weight: 700;
+}
+
+@mixin score-incorrect {
+  color: $score-incorrect;
+  font-weight: 700;
+}
+
+@mixin score-partial {
+  color: $score-partial;
+  font-weight: 700;
+}
+
+// Loading animation
+@mixin loading-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+// Flexbox utilities
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Text utilities
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

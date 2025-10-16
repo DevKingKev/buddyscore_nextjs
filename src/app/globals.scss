@@ -1,0 +1,161 @@
+// Import SCSS modules using modern syntax (must be first)
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+@use '../styles/components';
+@use '../styles/utilities';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
+
+// SCSS Variables for Design System
+// ================================
+
+// Color System - Light Theme
+$light-background: 0 0% 100%;
+$light-foreground: 222.2 84% 4.9%;
+$light-card: 0 0% 100%;
+$light-card-foreground: 222.2 84% 4.9%;
+$light-popover: 0 0% 100%;
+$light-popover-foreground: 222.2 84% 4.9%;
+$light-primary: 222.2 47.4% 11.2%;
+$light-primary-foreground: 210 40% 98%;
+$light-secondary: 210 40% 96.1%;
+$light-secondary-foreground: 222.2 47.4% 11.2%;
+$light-muted: 210 40% 96.1%;
+$light-muted-foreground: 215.4 16.3% 46.9%;
+$light-accent: 210 40% 96.1%;
+$light-accent-foreground: 222.2 47.4% 11.2%;
+$light-destructive: 0 84.2% 60.2%;
+$light-destructive-foreground: 210 40% 98%;
+$light-border: 214.3 31.8% 91.4%;
+$light-input: 214.3 31.8% 91.4%;
+$light-ring: 222.2 84% 4.9%;
+
+// Color System - Dark Theme
+$dark-background: 222.2 84% 4.9%;
+$dark-foreground: 210 40% 98%;
+$dark-card: 222.2 84% 4.9%;
+$dark-card-foreground: 210 40% 98%;
+$dark-popover: 222.2 84% 4.9%;
+$dark-popover-foreground: 210 40% 98%;
+$dark-primary: 210 40% 98%;
+$dark-primary-foreground: 222.2 47.4% 11.2%;
+$dark-secondary: 217.2 32.6% 17.5%;
+$dark-secondary-foreground: 210 40% 98%;
+$dark-muted: 217.2 32.6% 17.5%;
+$dark-muted-foreground: 215 20.2% 65.1%;
+$dark-accent: 217.2 32.6% 17.5%;
+$dark-accent-foreground: 210 40% 98%;
+$dark-destructive: 0 62.8% 30.6%;
+$dark-destructive-foreground: 210 40% 98%;
+$dark-border: 217.2 32.6% 17.5%;
+$dark-input: 217.2 32.6% 17.5%;
+$dark-ring: 212.7 26.8% 83.9%;
+
+// Sidebar Colors - Light Theme
+$light-sidebar-background: 0 0% 98%;
+$light-sidebar-foreground: 240 5.3% 26.1%;
+$light-sidebar-primary: 240 5.9% 10%;
+$light-sidebar-primary-foreground: 0 0% 98%;
+$light-sidebar-accent: 240 4.8% 95.9%;
+$light-sidebar-accent-foreground: 240 5.9% 10%;
+$light-sidebar-border: 220 13% 91%;
+$light-sidebar-ring: 217.2 91.2% 59.8%;
+
+// Sidebar Colors - Dark Theme
+$dark-sidebar-background: 240 5.9% 10%;
+$dark-sidebar-foreground: 240 4.8% 95.9%;
+$dark-sidebar-primary: 224.3 76.3% 48%;
+$dark-sidebar-primary-foreground: 0 0% 100%;
+$dark-sidebar-accent: 240 3.7% 15.9%;
+$dark-sidebar-accent-foreground: 240 4.8% 95.9%;
+$dark-sidebar-border: 240 3.7% 15.9%;
+$dark-sidebar-ring: 217.2 91.2% 59.8%;
+
+// Layout & Spacing
+$base-radius: 0.5rem;
+
+// Mixins for consistent styling
+@mixin theme-colors($background, $foreground, $card, $card-foreground, $popover, $popover-foreground, 
+                   $primary, $primary-foreground, $secondary, $secondary-foreground, $muted, $muted-foreground,
+                   $accent, $accent-foreground, $destructive, $destructive-foreground, $border, $input, $ring) {
+  --background: #{$background};
+  --foreground: #{$foreground};
+  --card: #{$card};
+  --card-foreground: #{$card-foreground};
+  --popover: #{$popover};
+  --popover-foreground: #{$popover-foreground};
+  --primary: #{$primary};
+  --primary-foreground: #{$primary-foreground};
+  --secondary: #{$secondary};
+  --secondary-foreground: #{$secondary-foreground};
+  --muted: #{$muted};
+  --muted-foreground: #{$muted-foreground};
+  --accent: #{$accent};
+  --accent-foreground: #{$accent-foreground};
+  --destructive: #{$destructive};
+  --destructive-foreground: #{$destructive-foreground};
+  --border: #{$border};
+  --input: #{$input};
+  --ring: #{$ring};
+  --radius: #{$base-radius};
+}
+
+@mixin sidebar-colors($background, $foreground, $primary, $primary-foreground, 
+                     $accent, $accent-foreground, $border, $ring) {
+  --sidebar-background: #{$background};
+  --sidebar-foreground: #{$foreground};
+  --sidebar-primary: #{$primary};
+  --sidebar-primary-foreground: #{$primary-foreground};
+  --sidebar-accent: #{$accent};
+  --sidebar-accent-foreground: #{$accent-foreground};
+  --sidebar-border: #{$border};
+  --sidebar-ring: #{$ring};
+}
+
+@layer base {
+  :root {
+    @include theme-colors(
+      $light-background, $light-foreground, $light-card, $light-card-foreground,
+      $light-popover, $light-popover-foreground, $light-primary, $light-primary-foreground,
+      $light-secondary, $light-secondary-foreground, $light-muted, $light-muted-foreground,
+      $light-accent, $light-accent-foreground, $light-destructive, $light-destructive-foreground,
+      $light-border, $light-input, $light-ring
+    );
+    
+    @include sidebar-colors(
+      $light-sidebar-background, $light-sidebar-foreground, $light-sidebar-primary,
+      $light-sidebar-primary-foreground, $light-sidebar-accent, $light-sidebar-accent-foreground,
+      $light-sidebar-border, $light-sidebar-ring
+    );
+  }
+
+  .dark {
+    @include theme-colors(
+      $dark-background, $dark-foreground, $dark-card, $dark-card-foreground,
+      $dark-popover, $dark-popover-foreground, $dark-primary, $dark-primary-foreground,
+      $dark-secondary, $dark-secondary-foreground, $dark-muted, $dark-muted-foreground,
+      $dark-accent, $dark-accent-foreground, $dark-destructive, $dark-destructive-foreground,
+      $dark-border, $dark-input, $dark-ring
+    );
+    
+    @include sidebar-colors(
+      $dark-sidebar-background, $dark-sidebar-foreground, $dark-sidebar-primary,
+      $dark-sidebar-primary-foreground, $dark-sidebar-accent, $dark-sidebar-accent-foreground,
+      $dark-sidebar-border, $dark-sidebar-ring
+    );
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
