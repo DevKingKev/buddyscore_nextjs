@@ -304,6 +304,7 @@ export const mockPlayers: Player[] = [
     correctPredictions: 9,
     totalPredictions: 15,
     avatar: '👤',
+    role: 'administrator',
     wagers: [
       {
         id: '1',
@@ -329,6 +330,7 @@ export const mockPlayers: Player[] = [
     correctPredictions: 8,
     totalPredictions: 14,
     avatar: '👩',
+    role: 'player',
     wagers: [
       {
         id: '3',
@@ -354,6 +356,7 @@ export const mockPlayers: Player[] = [
     correctPredictions: 6,
     totalPredictions: 13,
     avatar: '👨',
+    role: 'player',
     wagers: [
       {
         id: '5',
@@ -379,6 +382,7 @@ export const mockPlayers: Player[] = [
     correctPredictions: 5,
     totalPredictions: 12,
     avatar: '👱‍♀️',
+    role: 'player',
     wagers: [
       {
         id: '7',
@@ -404,6 +408,7 @@ export const mockPlayers: Player[] = [
     correctPredictions: 9,
     totalPredictions: 15,
     avatar: '👩‍💼',
+    role: 'player',
     wagers: []
   },
   {
@@ -414,6 +419,7 @@ export const mockPlayers: Player[] = [
     correctPredictions: 8,
     totalPredictions: 15,
     avatar: '👨‍💼',
+    role: 'player',
     wagers: []
   },
   {
@@ -424,6 +430,7 @@ export const mockPlayers: Player[] = [
     correctPredictions: 11,
     totalPredictions: 15,
     avatar: '👩‍🎓',
+    role: 'player',
     wagers: []
   }
 ];

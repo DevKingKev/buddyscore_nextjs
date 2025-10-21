@@ -21,6 +21,7 @@ export interface Player {
   correctPredictions: number;
   totalPredictions: number;
   avatar: string;
+  role: 'administrator' | 'player';
   wagers?: Wager[];
 }
 

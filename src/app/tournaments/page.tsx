@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Trophy, Calendar, Users, LogOut, User } from "lucide-react";
+import { Trophy, Calendar, Users, LogOut, User, Crown, Settings } from "lucide-react";
 import { mockTournaments } from "@/data/mockData";
 import { Tournament } from "@/types/football";
 import { formatShortDate } from "@/lib/dateUtils";
@@ -14,7 +14,7 @@ const Tournaments = () => {
   const navigate = useRouter();
   const [tournaments] = useState<Tournament[]>(mockTournaments);
   const [displayName, setDisplayName] = useState("");
-  const { currentUser, isLoggedIn, isLoading, logout } = useAuth();
+  const { currentUser, isLoggedIn, isLoading, logout, userRole } = useAuth();
 
   useEffect(() => {
     if (isLoading) return;
@@ -134,6 +134,34 @@ const Tournaments = () => {
         </div>
 
         <div className="space-y-8">
+          {/* Admin Card - Only visible to administrators */}
+          {userRole === "administrator" && (
+            <Card className="bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-200 hover:shadow-lg transition-shadow cursor-pointer"
+              onClick={() => navigate.push("/admin")}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-yellow-900">
+                  <Crown className="h-6 w-6 text-yellow-600" />
+                  Administrate Game
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-700 mb-4">
+                  Manage players, view prediction status, and control game settings.
+                </p>
+                <Button 
+                  variant="default" 
+                  className="bg-yellow-600 hover:bg-yellow-700 text-white"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate.push("/admin");
+                  }}>
+                  <Settings className="h-4 w-4 mr-2" />
+                  Go to Admin Panel
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+
           {/* Current Tournaments */}
           {showSeparateHeadings && currentTournaments.length > 0 && (
             <div>
