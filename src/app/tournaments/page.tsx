@@ -4,7 +4,15 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Trophy, Calendar, Users, LogOut, User, Crown, Settings } from "lucide-react";
+import {
+  Trophy,
+  Calendar,
+  Users,
+  LogOut,
+  User,
+  Crown,
+  Settings,
+} from "lucide-react";
 import { mockTournaments } from "@/data/mockData";
 import { Tournament } from "@/types/football";
 import { formatShortDate } from "@/lib/dateUtils";
@@ -136,7 +144,8 @@ const Tournaments = () => {
         <div className="space-y-8">
           {/* Admin Card - Only visible to administrators */}
           {userRole === "administrator" && (
-            <Card className="bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-200 hover:shadow-lg transition-shadow cursor-pointer"
+            <Card
+              className="bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-200 hover:shadow-lg transition-shadow cursor-pointer"
               onClick={() => navigate.push("/admin")}>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-yellow-900">
@@ -146,10 +155,11 @@ const Tournaments = () => {
               </CardHeader>
               <CardContent>
                 <p className="text-gray-700 mb-4">
-                  Manage players, view prediction status, and control game settings.
+                  Manage players, view prediction status, and control game
+                  settings.
                 </p>
-                <Button 
-                  variant="default" 
+                <Button
+                  variant="default"
                   className="bg-yellow-600 hover:bg-yellow-700 text-white"
                   onClick={(e) => {
                     e.stopPropagation();

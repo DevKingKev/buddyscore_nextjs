@@ -45,7 +45,10 @@ const Admin = () => {
     return {
       made: predictionsMade,
       total: totalUpcoming,
-      percentage: totalUpcoming > 0 ? Math.round((predictionsMade / totalUpcoming) * 100) : 0
+      percentage:
+        totalUpcoming > 0
+          ? Math.round((predictionsMade / totalUpcoming) * 100)
+          : 0,
     };
   };
 
@@ -154,7 +157,9 @@ const Admin = () => {
                             {player.name}
                           </span>
                           {player.role === "administrator" && (
-                            <Badge variant="default" className="bg-yellow-500 text-yellow-900">
+                            <Badge
+                              variant="default"
+                              className="bg-yellow-500 text-yellow-900">
                               <Crown className="h-3 w-3 mr-1" />
                               Admin
                             </Badge>
@@ -204,9 +209,12 @@ const Admin = () => {
                         <div className="text-sm text-gray-500">
                           {player.totalPredictions > 0
                             ? Math.round(
-                                (player.correctPredictions / player.totalPredictions) * 100
+                                (player.correctPredictions /
+                                  player.totalPredictions) *
+                                  100
                               )
-                            : 0}% accuracy
+                            : 0}
+                          % accuracy
                         </div>
                       </div>
 
