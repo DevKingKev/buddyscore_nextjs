@@ -20,23 +20,21 @@ import { Tournament, TournamentParticipant } from "@/types/football";
 import ProgressChart from "@/components/ProgressChart";
 import { mockPlayers } from "@/data/mockData";
 import { formatShortDate } from "@/lib/dateUtils";
+import { useAuth } from "@/hooks/use-auth";
 
 const TournamentDetail = () => {
   const { tournamentId } = useParams();
   const navigate = useRouter();
   const [tournament, setTournament] = useState<Tournament | null>(null);
-  const [currentUser, setCurrentUser] = useState("");
+  const { isLoggedIn, currentUser, isLoading } = useAuth();
 
   useEffect(() => {
-    const user = localStorage.getItem("currentUser");
-    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    if (isLoading) return; // Wait for auth state to load
 
-    if (!isLoggedIn || !user) {
+    if (!isLoggedIn) {
       navigate.push("/tournaments");
       return;
     }
-
-    setCurrentUser(user);
 
     const foundTournament = mockTournaments.find((t) => t.id === tournamentId);
     if (foundTournament) {
@@ -44,10 +42,32 @@ const TournamentDetail = () => {
     } else {
       navigate.push("/tournaments");
     }
-  }, [tournamentId, navigate]);
+  }, [tournamentId, navigate, isLoggedIn, isLoading]);
+
+  // Show loading state while checking authentication
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 flex items-center justify-center">
+        <div>Loading...</div>
+      </div>
+    );
+  }
+
+  // Redirect if not logged in (this will be handled by useEffect, but show loading to prevent flash)
+  if (!isLoggedIn) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 flex items-center justify-center">
+        <div>Redirecting...</div>
+      </div>
+    );
+  }
 
   if (!tournament) {
-    return <div>Loading...</div>;
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 flex items-center justify-center">
+        <div>Loading tournament...</div>
+      </div>
+    );
   }
 
   const getRankIcon = (position: number) => {

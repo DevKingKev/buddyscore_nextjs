@@ -8,44 +8,54 @@ import { Trophy, Calendar, Users, LogOut, User } from "lucide-react";
 import { mockTournaments } from "@/data/mockData";
 import { Tournament } from "@/types/football";
 import { formatShortDate } from "@/lib/dateUtils";
+import { useAuth } from "@/hooks/use-auth";
 
 const Tournaments = () => {
   const navigate = useRouter();
   const [tournaments] = useState<Tournament[]>(mockTournaments);
-  const [currentUser, setCurrentUser] = useState("");
   const [displayName, setDisplayName] = useState("");
+  const { currentUser, isLoggedIn, isLoading, logout } = useAuth();
 
   useEffect(() => {
-    const user = localStorage.getItem("currentUser");
-    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    if (isLoading) return;
 
-    if (!isLoggedIn || !user) {
+    if (!isLoggedIn) {
       navigate.push("/login");
       return;
     }
-
-    setCurrentUser(user);
 
     // Get or set display name (alias or name from localStorage)
     const storedDisplayName = localStorage.getItem("userDisplayName");
     if (storedDisplayName) {
       setDisplayName(storedDisplayName);
-    } else {
+    } else if (currentUser) {
       // Extract name from email as fallback
-      const emailName = user.split("@")[0];
+      const emailName = currentUser.split("@")[0];
       const capitalizedName =
         emailName.charAt(0).toUpperCase() + emailName.slice(1);
       setDisplayName(capitalizedName);
       localStorage.setItem("userDisplayName", capitalizedName);
     }
-  }, [navigate]);
+  }, [navigate, isLoggedIn, isLoading, currentUser]);
 
   const handleLogout = () => {
-    localStorage.removeItem("currentUser");
-    localStorage.removeItem("isLoggedIn");
-    localStorage.removeItem("userDisplayName");
+    logout();
     navigate.push("/login");
   };
+
+  // Show loading while checking auth state
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 flex items-center justify-center">
+        <div>Loading...</div>
+      </div>
+    );
+  }
+
+  // Redirect if not logged in
+  if (!isLoggedIn) {
+    return null;
+  }
 
   const currentTournaments = tournaments.filter((t) => t.status === "ongoing");
   const completedTournaments = tournaments.filter(
@@ -53,9 +63,6 @@ const Tournaments = () => {
   );
 
   const TournamentCard = ({ tournament }: { tournament: Tournament }) => {
-    const userParticipant = tournament.participants.find(
-      (p) => p.email === currentUser
-    );
     const userPosition =
       tournament.participants.findIndex((p) => p.email === currentUser) + 1;
 

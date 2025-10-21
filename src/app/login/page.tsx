@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -14,14 +15,28 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useRouter();
   const { toast } = useToast();
+  const { login, isLoggedIn, isLoading: authLoading } = useAuth();
 
   // Check if user is already logged in and redirect to tournaments
   useEffect(() => {
-    const isLoggedIn = localStorage.getItem("isLoggedIn");
-    if (isLoggedIn === "true") {
+    if (!authLoading && isLoggedIn) {
       navigate.replace("/tournaments");
     }
-  }, [navigate]);
+  }, [navigate, isLoggedIn, authLoading]);
+
+  // Show loading while checking auth state
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 flex items-center justify-center">
+        <div>Loading...</div>
+      </div>
+    );
+  }
+
+  // Don't render login form if already logged in
+  if (isLoggedIn) {
+    return null;
+  }
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,9 +44,8 @@ const Login = () => {
 
     // Simple validation - in a real app this would connect to authentication service
     if (email && password) {
-      // Store user session (simplified)
-      localStorage.setItem("currentUser", email);
-      localStorage.setItem("isLoggedIn", "true");
+      // Store user session using the auth hook
+      login(email);
 
       toast({
         title: "Login successful",
