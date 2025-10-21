@@ -9,19 +9,28 @@ import { Circle, Calendar, Clock, Trophy } from "lucide-react";
 import Leaderboard from "@/components/Leaderboard";
 import PredictionModal from "@/components/PredictionModal";
 import { formatShortDate, formatShortTime, isToday } from "@/lib/dateUtils";
+import { useAuth } from "@/hooks/use-auth";
 
 const Index = () => {
   const navigate = useRouter();
+  const { currentUser, isLoading } = useAuth();
   const [matches] = useState<Match[]>(mockMatches);
   const [players] = useState<Player[]>(mockPlayers);
   const [predictions, setPredictions] = useState<Prediction[]>(mockPredictions);
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null);
-  const [currentUser] = useState("John Doe");
   const [today, setToday] = useState(new Date());
 
   useEffect(() => {
     setToday(new Date());
   }, []);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 flex items-center justify-center">
+        <div className="text-2xl font-semibold text-blue-900">Loading...</div>
+      </div>
+    );
+  }
 
   // Filter matches
   const liveMatches = matches.filter((match) => match.status === "live");
@@ -77,7 +86,7 @@ const Index = () => {
     const newPrediction: Prediction = {
       id: Math.random().toString(),
       matchId,
-      userId: currentUser,
+      userId: currentUser || "",
       homeScore,
       awayScore,
       timestamp: new Date(),

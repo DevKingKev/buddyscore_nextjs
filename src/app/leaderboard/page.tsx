@@ -14,10 +14,19 @@ import {
 import { Button } from "@/components/ui/button";
 import { mockPlayers } from "@/data/mockData";
 import { Player } from "@/types/football";
+import { useAuth } from "@/hooks/use-auth";
 
 const Leaderboard = () => {
   const navigate = useRouter();
-  const currentUser = "John Doe";
+  const { currentUser, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 flex items-center justify-center">
+        <div className="text-2xl font-semibold text-blue-900">Loading...</div>
+      </div>
+    );
+  }
 
   // Calculate points for players (same logic as in Index)
   const calculatePoints = () => {
@@ -107,7 +116,7 @@ const Leaderboard = () => {
                           100
                       )
                     : 0;
-                const isCurrentUser = player.name === currentUser;
+                const isCurrentUser = player.email === currentUser;
 
                 return (
                   <TableRow

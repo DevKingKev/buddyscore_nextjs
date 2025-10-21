@@ -7,13 +7,10 @@ import { Trophy, Award, Target } from "lucide-react";
 
 interface LeaderboardProps {
   players: Player[];
-  currentUser?: string;
+  currentUser?: string | null;
 }
 
-const Leaderboard: React.FC<LeaderboardProps> = ({
-  players,
-  currentUser = "John Doe",
-}) => {
+const Leaderboard: React.FC<LeaderboardProps> = ({ players, currentUser }) => {
   const router = useRouter();
 
   const handlePlayerClick = (player: Player) => {
@@ -68,7 +65,7 @@ const Leaderboard: React.FC<LeaderboardProps> = ({
                   (player.correctPredictions / player.totalPredictions) * 100
                 )
               : 0;
-          const isCurrentUser = player.name === currentUser;
+          const isCurrentUser = player.email === currentUser;
 
           return (
             <div

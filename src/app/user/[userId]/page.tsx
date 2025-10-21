@@ -17,25 +17,33 @@ import { Player, Prediction, Match } from "@/types/football";
 import WagerDisplay from "@/components/WagerDisplay";
 import { formatShortDate, formatShortTime } from "@/lib/dateUtils";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/use-auth";
 
 interface UserDetailsProps {
   players?: Player[];
   predictions?: Prediction[];
   matches?: Match[];
-  currentUser?: string;
 }
 
 const UserDetails: React.FC<UserDetailsProps> = ({
   players = mockPlayers,
   predictions = mockPredictions,
   matches = mockMatches,
-  currentUser = "John Doe",
 }) => {
   const { userId } = useParams<{ userId: string }>();
   const navigate = useRouter();
+  const { currentUser, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 flex items-center justify-center">
+        <div className="text-2xl font-semibold text-blue-900">Loading...</div>
+      </div>
+    );
+  }
 
   const player = players.find((p) => p.id === userId);
-  const currentUserData = players.find((p) => p.name === currentUser);
+  const currentUserData = players.find((p) => p.email === currentUser);
 
   if (!player) {
     return (
@@ -88,6 +96,8 @@ const UserDetails: React.FC<UserDetailsProps> = ({
       "Current",
     ];
 
+    const currentUserName = currentUserData?.name || "You";
+
     return matchRounds.map((match, index) => {
       const playerProgression = (player.points / 5) * (index + 1);
       const currentUserProgression = currentUserData
@@ -97,7 +107,7 @@ const UserDetails: React.FC<UserDetailsProps> = ({
       return {
         match,
         [player.name]: Math.round(playerProgression),
-        [currentUser]: Math.round(currentUserProgression),
+        [currentUserName]: Math.round(currentUserProgression),
       };
     });
   };
@@ -199,7 +209,7 @@ const UserDetails: React.FC<UserDetailsProps> = ({
               <div className="mb-8">
                 <h2 className="text-2xl font-semibold mb-4 text-gray-800 flex items-center gap-2">
                   <Trophy className="h-6 w-6 text-yellow-500" />
-                  Progress Comparison vs {currentUser}
+                  Progress Comparison vs {currentUserData?.name || "You"}
                 </h2>
                 <div className="h-80">
                   <ResponsiveContainer width="100%" height="100%">
@@ -238,7 +248,7 @@ const UserDetails: React.FC<UserDetailsProps> = ({
                       />
                       <Line
                         type="monotone"
-                        dataKey={currentUser}
+                        dataKey={currentUserData?.name || "You"}
                         stroke="#EF4444"
                         strokeWidth={3}
                         dot={{ fill: "#EF4444", strokeWidth: 2, r: 4 }}
